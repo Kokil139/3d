@@ -1,0 +1,12 @@
+/* index.css or globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #000000; /* Matches your dark background */
+    overflow-x: hidden;
+    width: 100%;
+}
