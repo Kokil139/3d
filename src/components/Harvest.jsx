@@ -143,7 +143,7 @@ function Caption({ stage, index, count, progress, reducedMotion }) {
       <span className="text-eyebrow text-crema-400">
         Stage {stage.step} — {stage.title}
       </span>
-        <p className="mt-4 max-w-md text-lg leading-relaxed text-paper-100/80">
+        <p className="mt-3 max-w-md text-base leading-relaxed text-paper-100/90 sm:mt-4 sm:text-lg lg:text-paper-100/80">
           {stage.body}
         </p>
       </motion.div>
@@ -169,11 +169,38 @@ export function Harvest() {
           style={{ height: `${STAGES.length * 90 + 60}vh` }}
       >
         <div className="sticky top-0 h-screen overflow-hidden">
-          <div className="mx-auto grid h-full max-w-7xl grid-cols-1 items-center gap-10 px-6 py-24 md:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-            {/* Copy column */}
-            <div className="order-2 flex items-center gap-6 lg:order-1">
+          {/*
+            Below `lg` the copy is layered ON TOP of the photo: both cells are
+            placed in the same grid area (col/row-start-1), so the pane never
+            has to find vertical room for an image *and* a block of text. The
+            previous stacked layout needed roughly 900px inside an ~800px
+            phone viewport, which is why the pictures pushed the copy off
+            screen. From `lg` the two go back to side-by-side columns.
+          */}
+          <div className="mx-auto grid h-full max-w-7xl grid-cols-1 items-stretch px-0 py-0 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16 lg:px-10 lg:py-24">
+            {/* Image — full-bleed backdrop on mobile, a card from lg. */}
+            <div className="relative col-start-1 row-start-1 z-0 h-full w-full overflow-hidden bg-roast-900 lg:col-auto lg:row-auto lg:order-2 lg:aspect-square lg:h-[68vh] lg:rounded-2xl lg:justify-self-end">
+              {STAGES.map((stage, index) => (
+                  <Stage
+                      key={stage.step}
+                      stage={stage}
+                      index={index}
+                      count={STAGES.length}
+                      progress={scrollYProgress}
+                      reducedMotion={Boolean(reducedMotion)}
+                  />
+              ))}
+
+              {/* Scrim: heavy on mobile, where the copy sits directly on the
+                  photograph; light on desktop, where it has its own column. */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-roast-950 via-roast-950/70 to-roast-950/10 lg:from-roast-950/50 lg:via-transparent lg:to-transparent" />
+              <div className="pointer-events-none absolute inset-0 hidden rounded-2xl ring-1 ring-inset ring-white/10 lg:block" />
+            </div>
+
+            {/* Copy — overlaid on the photo on mobile, own column from lg. */}
+            <div className="relative col-start-1 row-start-1 z-10 flex items-end gap-6 p-6 pb-14 md:p-10 md:pb-20 lg:col-auto lg:row-auto lg:order-1 lg:items-center lg:p-0">
               <div
-                  className="hidden h-40 w-px shrink-0 overflow-hidden bg-white/15 sm:block"
+                  className="hidden h-40 w-px shrink-0 overflow-hidden bg-white/25 sm:block lg:bg-white/15"
                   aria-hidden="true"
               >
                 <motion.span
@@ -183,7 +210,7 @@ export function Harvest() {
               </div>
 
               <div>
-                <h2 className="text-headline mb-10 font-display font-medium">
+                <h2 className="text-headline mb-6 font-display font-medium lg:mb-10">
                   From slope to cup,
                   <br />
                   <span className="text-crema-400">every detail matters.</span>
@@ -202,24 +229,6 @@ export function Harvest() {
                   ))}
                 </div>
               </div>
-            </div>
-
-            {/* Image column */}
-            <div className="relative order-1 aspect-[4/5] w-full overflow-hidden rounded-2xl bg-roast-900 lg:order-2 lg:aspect-square lg:h-[68vh] lg:justify-self-end">
-              {STAGES.map((stage, index) => (
-                  <Stage
-                      key={stage.step}
-                      stage={stage}
-                      index={index}
-                      count={STAGES.length}
-                      progress={scrollYProgress}
-                      reducedMotion={Boolean(reducedMotion)}
-                  />
-              ))}
-
-              {/* Grade the image down slightly so white copy stays readable */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-roast-950/50 via-transparent to-transparent" />
-              <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
             </div>
           </div>
         </div>
