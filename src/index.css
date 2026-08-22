@@ -1,12 +1,260 @@
-/* index.css or globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-html, body {
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   Kepaso design tokens
+   A warm, high-contrast espresso palette. Light sections are "paper",
+   dark sections are "roast" — the site alternates between them the way
+   an Apple product page does.
+------------------------------------------------------------------- */
+:root {
+  /* Brand ramp — espresso → crema */
+  --roast-950: oklch(0.16 0.018 48);
+  --roast-900: oklch(0.21 0.026 46);
+  --roast-800: oklch(0.28 0.036 44);
+  --roast-700: oklch(0.36 0.047 44);
+  --roast-600: oklch(0.46 0.062 46);
+  --crema-500: oklch(0.72 0.115 62);
+  --crema-400: oklch(0.79 0.105 68);
+  --crema-300: oklch(0.86 0.072 74);
+  --paper-100: oklch(0.955 0.014 84);
+  --paper-50: oklch(0.978 0.009 86);
+
+  /* shadcn semantic tokens */
+  --background: var(--paper-100);
+  --foreground: var(--roast-900);
+  --card: var(--paper-50);
+  --card-foreground: var(--roast-900);
+  --popover: var(--paper-50);
+  --popover-foreground: var(--roast-900);
+  --primary: var(--roast-900);
+  --primary-foreground: var(--paper-50);
+  --secondary: oklch(0.925 0.02 76);
+  --secondary-foreground: var(--roast-800);
+  --muted: oklch(0.925 0.02 76);
+  --muted-foreground: oklch(0.53 0.028 58);
+  --accent: var(--crema-500);
+  --accent-foreground: var(--roast-950);
+  --destructive: oklch(0.58 0.19 27);
+  --border: oklch(0.87 0.022 76);
+  --input: oklch(0.87 0.022 76);
+  --ring: var(--crema-500);
+  --radius: 0.875rem;
+
+  /* Typography */
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  --background: var(--roast-950);
+  --foreground: var(--paper-100);
+  --card: var(--roast-900);
+  --card-foreground: var(--paper-100);
+  --popover: var(--roast-900);
+  --popover-foreground: var(--paper-100);
+  --primary: var(--paper-100);
+  --primary-foreground: var(--roast-950);
+  --secondary: var(--roast-800);
+  --secondary-foreground: var(--paper-100);
+  --muted: var(--roast-800);
+  --muted-foreground: oklch(0.7 0.03 70);
+  --accent: var(--crema-400);
+  --accent-foreground: var(--roast-950);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: var(--crema-400);
+}
+
+/* Map tokens into Tailwind's theme so `bg-background`, `text-crema-400`,
+   `font-display` etc. all resolve. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-roast-950: var(--roast-950);
+  --color-roast-900: var(--roast-900);
+  --color-roast-800: var(--roast-800);
+  --color-roast-700: var(--roast-700);
+  --color-roast-600: var(--roast-600);
+  --color-crema-500: var(--crema-500);
+  --color-crema-400: var(--crema-400);
+  --color-crema-300: var(--crema-300);
+  --color-paper-100: var(--paper-100);
+  --color-paper-50: var(--paper-50);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  /* Apple-ish easing: a long, confident settle with no overshoot. */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
     margin: 0;
-    padding: 0;
-    background-color: #000000; /* Matches your dark background */
     overflow-x: hidden;
-    width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--crema-500);
+    color: var(--roast-950);
+  }
+
+  /* Lenis smooth scroll — required for the instance to drive the page. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  /* Editorial display scale — fluid, tight, Apple-large. */
+  .text-display {
+    font-size: clamp(2.75rem, 8.5vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+
+  .text-headline {
+    font-size: clamp(2rem, 5vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .text-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  /* Fades the edges of a horizontally scrolling strip. */
+  .mask-edges {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
+
+  .bg-grain {
+    background-image: radial-gradient(
+      currentColor 0.5px,
+      transparent 0.5px
+    );
+    background-size: 4px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Marquee keyframes (see components/ui/marquee.jsx)
+   The strip is duplicated, so translating one full width + one gap
+   lands exactly on the copy — an invisible loop point.
+------------------------------------------------------------------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+@utility animate-marquee-vertical {
+  animation: marquee-vertical var(--marquee-duration, 40s) linear infinite;
 }
