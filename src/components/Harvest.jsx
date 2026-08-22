@@ -9,31 +9,36 @@ import { clamp01 } from "@/lib/utils"
  */
 const STAGES = [
   {
-    src: "/journey/journey-01.webp",
+    // Changed this line to use template literals and BASE_URL
+    src: `${import.meta.env.BASE_URL}journey/journey-01.webp`,
     step: "01",
     title: "Ripening",
     body: "At 2,100 metres the cherry matures slowly. Cold nights stall the sugars, and that lag is where the fruit acidity comes from.",
   },
   {
-    src: "/journey/journey-02.webp",
+    // Changed this line
+    src: `${import.meta.env.BASE_URL}journey/journey-02.webp`,
     step: "02",
     title: "Selection",
     body: "Only the deep crimson cherries leave the branch. A picker walks the same row four times across a season, taking a handful each pass.",
   },
   {
-    src: "/journey/journey-03.webp",
+    // Changed this line
+    src: `${import.meta.env.BASE_URL}journey/journey-03.webp`,
     step: "03",
     title: "Picking",
     body: "Every cherry is taken by hand. Nothing is stripped, nothing green is taken early to make the day's weight.",
   },
   {
-    src: "/journey/journey-04.webp",
+    // Changed this line
+    src: `${import.meta.env.BASE_URL}journey/journey-04.webp`,
     step: "04",
     title: "Collection",
     body: "Baskets are emptied into hessian within the hour. Cherry left in the sun begins to ferment, and the cup goes sour with it.",
   },
   {
-    src: "/journey/journey-05.webp",
+    // Changed this line
+    src: `${import.meta.env.BASE_URL}journey/journey-05.webp`,
     step: "05",
     title: "The day's yield",
     body: "One picker fills roughly this basket a day. It becomes about six kilos of green bean — and, after the roast, forty bags of Kepaso.",
