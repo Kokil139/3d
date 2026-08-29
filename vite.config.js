@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite"
 
 export default defineConfig({
     // ADD THIS LINE: Replace with your actual repository name
-    base: "/3d/",
+    base: "/",
 
     plugins: [
         react(),
